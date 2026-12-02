@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://tpv67vnp7eiw" path="res://board/board.gd" id="1_5c38k"]
 [ext_resource type="Script" uid="uid://xf8585tt1hnr" path="res://board/initial_positions.gd" id="2_k4dee"]
 
-[node name="Board" type="Node2D" unique_id=1340847390]
+[node name="Board" type="Node2D" unique_id=1340847390 node_paths=PackedStringArray("initial_positions")]
 script = ExtResource("1_5c38k")
+initial_positions = NodePath("InitialPositions")
 
 [node name="InitialPositions" type="Node2D" parent="." unique_id=1182954742]
 script = ExtResource("2_k4dee")

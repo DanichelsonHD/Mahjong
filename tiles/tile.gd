@@ -13,13 +13,13 @@ const Z_MARGIN: float = 4.85
 		if not value in Globals.SUBTYPES:
 			return
 		subtype = value
-		if subtype_number > get_number_variants(): # suit permits 9, but the others are at max 4
-			subtype_number = get_number_variants()
+		if subtype_number > Globals.get_number_variants(subtype): # suit permits 9, but the others are at max 4
+			subtype_number = Globals.get_number_variants(subtype)
 		else:
 			update_texture()
 @export var subtype_number: int = 1:
 	set(value):
-		if value == 0 or value > get_number_variants():
+		if value == 0 or value > Globals.get_number_variants(subtype):
 			return
 		subtype_number = value
 		update_texture()
@@ -65,15 +65,6 @@ func update_position() -> void:
 	var base_position: Vector2 = Vector2(current_position[0], current_position[1]) * ADJUST_POSITION
 	var z_shift: Vector2 = Vector2(z_index * Z_MARGIN, -z_index * Z_MARGIN)
 	position = base_position + z_shift
-
-func get_number_variants() -> int:
-	if Globals.SUBTYPES[subtype] == "suit":
-		return 9
-	if Globals.SUBTYPES[subtype] == "bonus" or subtype == "wind":
-		return 4
-	if subtype == "dragon":
-		return 3
-	return 0
 
 
 func mouse_clicked_on(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

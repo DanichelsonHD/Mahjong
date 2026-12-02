@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://b4dlwi2qjv1xy"]
 
 [ext_resource type="Script" uid="uid://bqq57y68ayrok" path="res://tiles/tile.gd" id="1_dej15"]
-[ext_resource type="Texture2D" uid="uid://cb8oo6ykiojhq" path="res://tiles/sprites/bamboo/01.svg" id="2_dej15"]
 [ext_resource type="Texture2D" uid="uid://cysjf3ruqyaed" path="res://tiles/sprites/tile/blue/02.svg" id="2_l53t7"]
 [ext_resource type="Texture2D" uid="uid://dcim4vrd6vm6" path="res://tiles/sprites/tile/outline/02.svg" id="3_l53t7"]
+[ext_resource type="Texture2D" uid="uid://d02ed3c26pbkw" path="res://tiles/sprites/wind/04.svg" id="4_l53t7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ae2lk"]
-size = Vector2(30, 40)
+size = Vector2(34.85, 44.85)
 
 [node name="Tile" type="Node2D" unique_id=1544387886]
 script = ExtResource("1_dej15")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1916860606]
-position = Vector2(15, 20)
+position = Vector2(12.575, 22.425)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2045684788]
 shape = SubResource("RectangleShape2D_ae2lk")
@@ -34,6 +34,6 @@ flip_v = true
 [node name="SpriteSymbol" type="Sprite2D" parent="." unique_id=1518272404]
 position = Vector2(15, 20)
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("2_dej15")
+texture = ExtResource("4_l53t7")
 
 [connection signal="input_event" from="Area2D" to="." method="mouse_clicked_on"]

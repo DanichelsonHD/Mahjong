@@ -1,18 +1,19 @@
 class_name Board extends Node2D
 
-@onready var initial_positions = $InitialPositions
+@export var initial_positions: Initialpositions
 
 const TILE: PackedScene = preload("uid://b4dlwi2qjv1xy")
-var POSITIONS: Array[Array]
 var tiles: Array[Tile]
 
 func _ready():
 	tiles = []
-	POSITIONS = initial_positions.get_positions()
+	var positions: Array[Array] = initial_positions.get_positions()
+	var symbols: Array[Array] = initial_positions.get_quantities()
 	
-	for layer in POSITIONS:
+	for layer in positions:
 		for position in layer:
-			tiles.append(create_tile(position[0], position[1], POSITIONS.find(layer), "bamboo", 1))
+			var symbol: Array = symbols.pop_back()
+			tiles.append(create_tile(position[0], position[1], positions.find(layer), symbol[0], symbol[1]))
 
 
 func _process(delta):

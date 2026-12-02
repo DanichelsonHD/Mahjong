@@ -28,6 +28,23 @@ func get_positions() -> Array[Array]:
 	
 	return positions
 
+
 func set_line(positions: Array[Array], line: float, layer: int, start: int, finish: int) -> void:
 	for index in range(finish, start - 1, -1):
 		positions[layer].append([index * 2, int(line * 2)])
+
+
+func get_quantities() -> Array[Array]:
+	var symbols_sorted: Array[Array] = []
+	for subtype in Globals.SUBTYPES:
+		for index in range(1, Globals.get_number_variants(subtype) + 1):
+			var quantity: int = 1 if Globals.SUBTYPES[subtype] == "bonus" else 4 
+			symbols_sorted = add_quantity([subtype, index], quantity, symbols_sorted)
+	symbols_sorted.shuffle()
+	return symbols_sorted
+
+
+func add_quantity(array: Array, quantity: int, bigger_array: Array[Array]) -> Array[Array]:
+	for i in range(quantity):
+		bigger_array.append(array)
+	return bigger_array

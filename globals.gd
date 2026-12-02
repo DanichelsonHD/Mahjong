@@ -22,3 +22,12 @@ const COLORS: Array[String] = [ "black", "blue", "green", "pink", "purple", "yel
 		texture_changed.emit()
 
 signal texture_changed
+
+func get_number_variants(subtype: String) -> int:
+	if SUBTYPES[subtype] == "suit":
+		return 9
+	if SUBTYPES[subtype] == "bonus" or subtype == "wind":
+		return 4
+	if subtype == "dragon":
+		return 3
+	return 0
