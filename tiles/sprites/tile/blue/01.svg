@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="190" height="240" viewBox="0 0 190 240">
+  <title>01.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect x="0" y="40.109" width="149.96" height="199.821" fill="#eeeeee"/>
+    <polyline points="149.96,40.109 0,40.109 23.851,16.07 173.811,16.07" fill="#bbbbbb"/>
+    <polygon points="173.811,16.07 174,215.891 149.809,239.893 149.809,40.072" fill="#dddddd"/>
+    <polygon points="163.801,26.08 13.841,26.08 23.851,16.07 173.811,16.07" fill="#4488cc"/>
+    <polygon points="173.811,16.07 173.811,215.891 163.801,225.901 163.801,26.08" fill="#66aaee"/>
+  </g>
+</svg>

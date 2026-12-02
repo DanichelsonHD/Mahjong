@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cq478cw4t38iv"]
+
+[ext_resource type="PackedScene" uid="uid://e60c3ag23b1e" path="res://board/board.tscn" id="1_80nbo"]
+
+[sub_resource type="Gradient" id="Gradient_mu6qt"]
+colors = PackedColorArray(0.20392157, 0.21960784, 0.35686275, 1, 0.20392157, 0.21960784, 0.35686275, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_80nbo"]
+gradient = SubResource("Gradient_mu6qt")
+width = 783
+height = 440
+
+[node name="Game" type="Node2D" unique_id=1243138513]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1083327406]
+z_index = -1
+texture = SubResource("GradientTexture2D_80nbo")
+centered = false
+
+[node name="Board" parent="." unique_id=1340847390 instance=ExtResource("1_80nbo")]
+z_index = -1
+position = Vector2(150, 60)

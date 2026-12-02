@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 190 240">
+  <defs>
+    <style>
+      .cls-1{fill:#eeeeee}
+      .cls-2{fill:#bbbbbb}
+      .cls-3{fill:#dddddd}
+      .cls-4{fill:#cc6699}
+      .cls-5{fill:#ee88bb}
+    </style>
+  </defs>
+  <title>01.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect x="0" y="40.109" width="149.96" height="199.821" class="cls-1"/>
+    <polyline points="149.96,40.109 0,40.109 23.851,16.07 173.811,16.07" class="cls-2"/>
+    <polygon points="173.811,16.07 174,215.891 149.809,239.893 149.809,40.072" class="cls-3"/>
+    <polygon points="163.801,26.08 13.841,26.08 23.851,16.07 173.811,16.07" class="cls-4"/>
+    <polygon points="173.811,16.07 173.811,215.891 163.801,225.901 163.801,26.08" class="cls-5"/>
+  </g>
+</svg>

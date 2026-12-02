@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 190 240">
+  <defs>
+    <style>
+      .cls-1{fill:url(#linear-gradient-1)}
+      .cls-2{fill:url(#linear-gradient-2)}
+      .cls-3{fill:#eeeeee}
+    </style>
+    <linearGradient id="linear-gradient-1" x1="141.859" y1="23.789" x2="171.889" y2="53.819" gradientUnits="userSpaceOnUse">
+      <stop offset="0.2518" stop-color="#cc6699"/>
+      <stop offset="1" stop-color="#ee88bb"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="104.119" y1="56.109" x2="126.736" y2="78.726" gradientUnits="userSpaceOnUse">
+      <stop offset="0.1844" stop-color="#bbbbbb"/>
+      <stop offset="1" stop-color="#dddddd"/>
+    </linearGradient>
+  </defs>
+  <title>02.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M39.149 16.07 C34.239 16.07 29.895 18.427 27.137 22.076 L27.137 22.072 L20.149 29.06 L20.149 219.815 L161.044 219.815 L168.032 212.827 L168.02 212.831 C171.666 210.1 174.026 205.767 174.026 200.819 L174.026 30.839 C174.037 26.859 172.46 23.039 169.645 20.224 C166.831 17.41 163.011 15.833 159.03 15.843 Z" class="cls-1"/>
+    <path d="M28.95 26.08 C24.04 26.08 19.696 28.44 16.938 32.085 L16.938 32.078 L4.947 43.974 L0.051 226.184 L145.824 235.276 L157.72 222.947 L157.712 222.947 C161.353 220.216 163.718 215.883 163.718 210.935 L163.718 40.955 C163.728 36.974 162.151 33.154 159.337 30.34 C156.522 27.525 152.702 25.949 148.722 25.959 Z" class="cls-2"/>
+    <path d="M14.996 40.109 L134.964 40.109 C143.246 40.109 149.96 46.823 149.96 55.105 L149.96 224.934 C149.96 228.912 148.38 232.726 145.568 235.538 C142.756 238.35 138.941 239.93 134.964 239.93 L14.996 239.93 C6.714 239.93 0 233.216 0 224.934 L0 55.105 C0 46.823 6.714 40.109 14.996 40.109 Z" class="cls-3"/>
+  </g>
+</svg>

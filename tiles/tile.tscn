@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b4dlwi2qjv1xy"]
+
+[ext_resource type="Script" uid="uid://bqq57y68ayrok" path="res://tiles/tile.gd" id="1_dej15"]
+[ext_resource type="Texture2D" uid="uid://cb8oo6ykiojhq" path="res://tiles/sprites/bamboo/01.svg" id="2_dej15"]
+[ext_resource type="Texture2D" uid="uid://cysjf3ruqyaed" path="res://tiles/sprites/tile/blue/02.svg" id="2_l53t7"]
+[ext_resource type="Texture2D" uid="uid://dcim4vrd6vm6" path="res://tiles/sprites/tile/outline/02.svg" id="3_l53t7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ae2lk"]
+size = Vector2(30, 40)
+
+[node name="Tile" type="Node2D" unique_id=1544387886]
+script = ExtResource("1_dej15")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1916860606]
+position = Vector2(15, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2045684788]
+shape = SubResource("RectangleShape2D_ae2lk")
+
+[node name="SpriteTile" type="Sprite2D" parent="." unique_id=558478464]
+position = Vector2(11.000003, 24.000002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_l53t7")
+flip_h = true
+flip_v = true
+
+[node name="SpriteOutline" type="Sprite2D" parent="SpriteTile" unique_id=438866190]
+modulate = Color(0.91615415, 0.91615474, 0.9161544, 1)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("3_l53t7")
+flip_h = true
+flip_v = true
+
+[node name="SpriteSymbol" type="Sprite2D" parent="." unique_id=1518272404]
+position = Vector2(15, 20)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_dej15")
+
+[connection signal="input_event" from="Area2D" to="." method="mouse_clicked_on"]
