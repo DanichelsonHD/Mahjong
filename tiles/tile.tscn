@@ -35,7 +35,7 @@ flip_v = true
 
 [node name="SpriteHighlight" type="Sprite2D" parent="SpriteTile" unique_id=652985709]
 visible = false
-modulate = Color(1, 0.89259917, 0.6083727, 1)
+modulate = Color(1, 1, 0.7372549, 1)
 scale = Vector2(0.99999976, 0.99999976)
 texture = ExtResource("2_l53t7")
 flip_h = true

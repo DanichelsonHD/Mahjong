@@ -4,16 +4,18 @@ class_name Board extends Node2D
 
 const TILE: PackedScene = preload("uid://b4dlwi2qjv1xy")
 var tiles: Array[Tile]
+var clickable_tiles: Array[Tile]
 var clicked_tiles: Array[Tile]
 var selected_tile: Tile
-
-func _ready():
-	initialize()
+var highlighted_pair: Array[Tile]
 
 func initialize():
 	tiles = []
 	clicked_tiles = []
 	selected_tile = null
+	create_tiles()
+
+func create_tiles() -> void:
 	var positions: Array[Array] = initial_positions.get_positions()
 	var symbols: Array[Array] = initial_positions.get_quantities()
 	
@@ -29,6 +31,18 @@ func create_tile(x: int, y: int, z: int, subtype: String, number: int) -> Tile:
 	new_tile.initialize(self, x, y, z, subtype, number)
 	new_tile.mouse_pressed.connect(add_clicked_tile)
 	return new_tile
+
+
+func get_clickable_tiles() -> Array[Tile]:
+	var clickable: Array[Tile] = []
+	for tile in tiles:
+		if is_clickable(tile):
+			clickable.append(tile)
+	return clickable
+
+
+func is_clickable(tile: Tile) -> bool:
+	return (is_left_free(tile) or is_right_free(tile)) and is_up_free(tile)
 
 
 func is_left_free(tile: Tile) -> bool:
@@ -78,6 +92,11 @@ func resolve_clicked_tiles() -> void:
 	if clicked_tiles.is_empty():
 		return
 	
+	if not highlighted_pair.is_empty():
+		for tile in highlighted_pair:
+			tile.highlight = false
+		highlighted_pair.clear()
+	
 	var selected: Tile = clicked_tiles.pop_front()
 	for tile in clicked_tiles:
 		if is_higher_tile(selected, tile):
@@ -96,6 +115,9 @@ func resolve_clicked_tiles() -> void:
 	
 	selected_tile = selected
 	clicked_tiles.clear()
+	
+	if has_a_pair() == []:
+		print("No more pairs")
 
 
 func is_higher_tile(current: Tile, candidate: Tile) -> bool:
@@ -109,6 +131,21 @@ func is_higher_tile(current: Tile, candidate: Tile) -> bool:
 	
 	# Pick the lower tile
 	return current.current_position[1] > candidate.current_position[1]
+
+
+func has_a_pair() -> Array[Tile]:
+	clickable_tiles = get_clickable_tiles()
+	var verified: Dictionary[Array, Tile] = {}
+	# I had to improvise, because there isn't HashSets, only Dictionaries, so I dumped the value as a Tile
+	# I did create first a for loop in another for loop, but wanted something different (and quickier) from usual
+	for tile in clickable_tiles:
+		var is_bonus: bool = Globals.SUBTYPES[tile.subtype] == "bonus"
+		var key: Array = [tile.subtype, 0 if is_bonus else tile.subtype_number]
+		
+		if verified.has(key):
+			return [tile, verified[key]]
+		verified[key] = tile
+	return []
 
 
 func is_a_pair(current: Tile, candidate: Tile) -> bool:
@@ -126,6 +163,22 @@ func is_a_pair(current: Tile, candidate: Tile) -> bool:
 		return true
 	
 	return false
+
+
+func show_pair() -> void:
+	for tile in highlighted_pair:
+		tile.highlight = false
+	
+	highlighted_pair = has_a_pair()
+	for tile in highlighted_pair:
+		tile.highlight = true
+
+
+func show_clickable() -> void:
+	highlighted_pair = get_clickable_tiles()
+	for tile in highlighted_pair:
+		tile.highlight = true
+
 
 func remove_tile(tile: Tile) -> void:
 	tiles.erase(tile)

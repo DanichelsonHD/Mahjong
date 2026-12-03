@@ -54,6 +54,7 @@ func initialize(_board: Board, x: int, y: int, z: int, _subtype: String, number:
 	subtype = _subtype
 	subtype_number = number
 	
+	highlight = false
 	board = _board
 
 
@@ -66,6 +67,7 @@ func update_texture() -> void:
 	update_sprite(sprite_symbol, "res://tiles/sprites/" + subtype + "/0" + str(subtype_number) + ".svg")
 	
 	sprite_shadow.texture = sprite_tile.texture
+	sprite_highlight.texture = sprite_tile.texture
 
 
 func update_sprite(sprite: Sprite2D, path: String) -> void:
@@ -80,6 +82,5 @@ func update_position() -> void:
 
 func mouse_clicked_on(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("leftMouseButton"):
-		if board.is_up_free(self):
-			if board.is_left_free(self) or board.is_right_free(self):
-				mouse_pressed.emit(self)
+		if board.is_clickable(self):
+			mouse_pressed.emit(self)
