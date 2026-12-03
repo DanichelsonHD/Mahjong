@@ -6,7 +6,6 @@ class_name Tile extends Node2D
 @onready var sprite_outline = $SpriteTile/SpriteOutline
 @onready var sprite_symbol: Sprite2D = $SpriteSymbol
 @onready var area_2d: Area2D = $Area2D
-@onready var left_collision = $Area2D/LeftCollision
 
 const ADJUST_POSITION: Vector2 = Vector2(15, 20)
 const Z_MARGIN: float = 4.85

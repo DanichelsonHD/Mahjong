@@ -8,7 +8,7 @@ colors = PackedColorArray(0.20392157, 0.21960784, 0.35686275, 1, 0.20392157, 0.2
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_80nbo"]
 gradient = SubResource("Gradient_mu6qt")
-width = 783
+width = 1283
 height = 440
 
 [node name="Game" type="Node2D" unique_id=1243138513]
@@ -76,7 +76,17 @@ offset_bottom = 205.0
 theme_override_font_sizes/font_size = 16
 text = "QUIT"
 
+[node name="Fullscreen" type="Button" parent="." unique_id=992687680]
+offset_left = 11.0
+offset_top = 214.0
+offset_right = 133.0
+offset_bottom = 242.0
+theme_override_font_sizes/font_size = 14
+text = "FULLSCREEN"
+alignment = 0
+
 [connection signal="pressed" from="ShowPair" to="." method="show_pair_pressed"]
 [connection signal="pressed" from="ShowClickable" to="." method="show_clickable_pressed"]
 [connection signal="pressed" from="Reset" to="." method="reset_pressed"]
 [connection signal="pressed" from="Quit" to="." method="quit_pressed"]
+[connection signal="toggled" from="Fullscreen" to="." method="fullscreen"]
