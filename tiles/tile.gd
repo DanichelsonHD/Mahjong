@@ -1,9 +1,12 @@
 class_name Tile extends Node2D
 
 @onready var sprite_tile: Sprite2D = $SpriteTile
+@onready var sprite_shadow = $SpriteTile/SpriteShadow
+@onready var sprite_highlight = $SpriteTile/SpriteHighlight
 @onready var sprite_outline = $SpriteTile/SpriteOutline
 @onready var sprite_symbol: Sprite2D = $SpriteSymbol
 @onready var area_2d: Area2D = $Area2D
+@onready var left_collision = $Area2D/LeftCollision
 
 const ADJUST_POSITION: Vector2 = Vector2(15, 20)
 const Z_MARGIN: float = 4.85
@@ -32,13 +35,16 @@ const Z_MARGIN: float = 4.85
 		tile_z_index = value
 		z_index = value
 		update_position()
+@export var highlight: bool = false:
+	set(value):
+		highlight = value
+		sprite_highlight.visible = value
+
+var board: Board
 
 signal mouse_pressed
 
-func _process(delta):
-	pass
-
-func initialize(x: int, y: int, z: int, _subtype: String, number: int) -> void:
+func initialize(_board: Board, x: int, y: int, z: int, _subtype: String, number: int) -> void:
 	if not Globals.texture_changed.is_connected(update_texture):
 		Globals.texture_changed.connect(update_texture)
 	
@@ -47,6 +53,8 @@ func initialize(x: int, y: int, z: int, _subtype: String, number: int) -> void:
 	
 	subtype = _subtype
 	subtype_number = number
+	
+	board = _board
 
 
 func update_texture() -> void:
@@ -56,6 +64,9 @@ func update_texture() -> void:
 	update_sprite(sprite_tile, "res://tiles/sprites/tile/" + Globals.color + "/0" + str(2 - int(Globals.corner)) + ".svg") # 01 = Corner, 02 = Cornerless
 	update_sprite(sprite_outline, "res://tiles/sprites/tile/outline/0" + str(2 - int(Globals.corner)) + ".svg") # 01 = Corner, 02 = Cornerless
 	update_sprite(sprite_symbol, "res://tiles/sprites/" + subtype + "/0" + str(subtype_number) + ".svg")
+	
+	sprite_shadow.texture = sprite_tile.texture
+
 
 func update_sprite(sprite: Sprite2D, path: String) -> void:
 	sprite.texture = load(path) as CompressedTexture2D
@@ -69,6 +80,6 @@ func update_position() -> void:
 
 func mouse_clicked_on(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("leftMouseButton"):
-		print(str(current_position))
-		mouse_pressed.emit(self)
-		queue_free()
+		if board.is_up_free(self):
+			if board.is_left_free(self) or board.is_right_free(self):
+				mouse_pressed.emit(self)

@@ -13,7 +13,7 @@ height = 440
 [node name="Game" type="Node2D" unique_id=1243138513]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1083327406]
-z_index = -1
+z_index = -2
 texture = SubResource("GradientTexture2D_80nbo")
 centered = false
 

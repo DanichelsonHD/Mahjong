@@ -24,6 +24,23 @@ texture = ExtResource("2_l53t7")
 flip_h = true
 flip_v = true
 
+[node name="SpriteShadow" type="Sprite2D" parent="SpriteTile" unique_id=1890741295]
+modulate = Color(0, 0, 0, 0.23137255)
+z_index = -1
+position = Vector2(15.000015, -10.000008)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_l53t7")
+flip_h = true
+flip_v = true
+
+[node name="SpriteHighlight" type="Sprite2D" parent="SpriteTile" unique_id=652985709]
+visible = false
+modulate = Color(1, 0.89259917, 0.6083727, 1)
+scale = Vector2(0.99999976, 0.99999976)
+texture = ExtResource("2_l53t7")
+flip_h = true
+flip_v = true
+
 [node name="SpriteOutline" type="Sprite2D" parent="SpriteTile" unique_id=438866190]
 modulate = Color(0.91615415, 0.91615474, 0.9161544, 1)
 scale = Vector2(0.99999994, 0.99999994)
