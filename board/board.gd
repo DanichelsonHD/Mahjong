@@ -9,6 +9,9 @@ var clicked_tiles: Array[Tile]
 var selected_tile: Tile
 var highlighted_pair: Array[Tile]
 
+signal Won
+signal Shuffle
+
 func initialize():
 	tiles = []
 	clicked_tiles = []
@@ -75,7 +78,7 @@ func is_up_free(tile: Tile) -> bool:
 
 func is_positions_free(current_tile: Tile, positions: Array[Array], z_modifier: int) -> bool:
 	for tile in tiles:
-		if tile.z_index == current_tile.z_index + z_modifier:
+		if tile.tile_z_index == current_tile.tile_z_index + z_modifier:
 			if tile.current_position in positions:
 				return false
 	return true
@@ -117,13 +120,13 @@ func resolve_clicked_tiles() -> void:
 	clicked_tiles.clear()
 	
 	if has_a_pair() == []:
-		print("No more pairs")
+		Shuffle.emit()
 
 
 func is_higher_tile(current: Tile, candidate: Tile) -> bool:
 	# Pick the higher layer
-	if current.z_index != candidate.z_index:
-		return current.z_index > candidate.z_index
+	if current.tile_z_index != candidate.tile_z_index:
+		return current.tile_z_index > candidate.tile_z_index
 	
 	# Pick the leftier tile
 	if current.current_position[0] != candidate.current_position[0]:
@@ -165,6 +168,74 @@ func is_a_pair(current: Tile, candidate: Tile) -> bool:
 	return false
 
 
+func shuffle() -> void:
+	var positions: Array[Array] = []
+	
+	for tile in tiles:
+		positions.append([tile.current_position.duplicate(), tile.tile_z_index])
+	
+	var attempts: int = 100
+	
+	positions.sort_custom(sort_position)
+	while has_a_pair() == [] and attempts > 0:
+		tiles.shuffle()
+		for index in range(tiles.size()):
+			tiles[index].tile_z_index = positions[index][1]
+			tiles[index].current_position = positions[index][0]
+		attempts -= 1
+	
+	if attempts < 0: 
+		print("Couldn't find a shuffle")
+		get_tree().quit(0)
+	
+	tiles.sort_custom(sort_tiles)
+	for index in range(tiles.size()):
+		move_child(tiles[index], index)
+
+
+func sort_tiles(current: Tile, next: Tile) -> bool:
+	# The 7 line tiles are special when drawing, I had some issues and did this:
+	if current.tile_z_index != next.tile_z_index:
+		return current.tile_z_index > next.tile_z_index
+	
+	var current_priority := get_tile_priority(current)
+	var next_priority := get_tile_priority(next)
+	
+	if current_priority != next_priority:
+		return current_priority < next_priority
+
+	return sort_position(
+		[[current.current_position[0], -current.current_position[1]], current.tile_z_index], 
+		[[next.current_position[0], -next.current_position[1]], next.tile_z_index]
+	)
+
+
+func get_tile_priority(tile: Tile) -> int:
+	match tile.current_position:
+		[28, 7]: # Rightest tile
+			return 0
+		[26, 7]: # Right tile
+			return 1
+		[0, 7]: # Left tile
+			return 3
+		_: # All other tiles
+			return 2
+
+
+func sort_position(current: Array, next: Array) -> bool:
+	# A[1] == Z_INDEX -- A[0][0] == X -- A[0][1] == Y
+	# Sort Layer
+	if current[1] != next[1]:
+		return current[1] > next[1]
+	
+	# Sort Lines
+	if current[0][1] != next[0][1]:
+		return current[0][1] > next[0][1]
+	
+	# Sort Tile in line
+	return current[0][0] > next[0][0]
+
+
 func show_pair() -> void:
 	for tile in highlighted_pair:
 		tile.highlight = false
@@ -181,6 +252,12 @@ func show_clickable() -> void:
 
 
 func remove_tile(tile: Tile) -> void:
+	if tile in highlighted_pair:
+		highlighted_pair.erase(tile)
+	
 	tiles.erase(tile)
 	tile.mouse_pressed.disconnect(add_clicked_tile)
 	tile.queue_free()
+	
+	if tiles.is_empty():
+		Won.emit()

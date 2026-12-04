@@ -17,18 +17,18 @@ position = Vector2(12.575, 22.425)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2045684788]
 shape = SubResource("RectangleShape2D_ae2lk")
 
-[node name="SpriteTile" type="Sprite2D" parent="." unique_id=558478464]
-position = Vector2(11.000003, 24.000002)
-scale = Vector2(0.2, 0.2)
+[node name="SpriteShadow" type="Sprite2D" parent="." unique_id=1890741295]
+modulate = Color(0, 0, 0, 0.23137255)
+z_index = -1
+position = Vector2(14.000006, 22)
+scale = Vector2(0.19999999, 0.19999999)
 texture = ExtResource("2_l53t7")
 flip_h = true
 flip_v = true
 
-[node name="SpriteShadow" type="Sprite2D" parent="SpriteTile" unique_id=1890741295]
-modulate = Color(0, 0, 0, 0.23137255)
-z_index = -1
-position = Vector2(15.000015, -10.000008)
-scale = Vector2(0.99999994, 0.99999994)
+[node name="SpriteTile" type="Sprite2D" parent="." unique_id=558478464]
+position = Vector2(11.000003, 24.000002)
+scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_l53t7")
 flip_h = true
 flip_v = true

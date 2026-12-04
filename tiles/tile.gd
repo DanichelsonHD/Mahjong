@@ -1,7 +1,7 @@
 class_name Tile extends Node2D
 
 @onready var sprite_tile: Sprite2D = $SpriteTile
-@onready var sprite_shadow = $SpriteTile/SpriteShadow
+@onready var sprite_shadow = $SpriteShadow
 @onready var sprite_highlight = $SpriteTile/SpriteHighlight
 @onready var sprite_outline = $SpriteTile/SpriteOutline
 @onready var sprite_symbol: Sprite2D = $SpriteSymbol
@@ -32,7 +32,7 @@ const Z_MARGIN: float = 4.85
 @export var tile_z_index: int = 0:
 	set(value):
 		tile_z_index = value
-		z_index = value
+		z_index = tile_z_index * 2
 		update_position()
 @export var highlight: bool = false:
 	set(value):
@@ -47,7 +47,7 @@ func initialize(_board: Board, x: int, y: int, z: int, _subtype: String, number:
 	if not Globals.texture_changed.is_connected(update_texture):
 		Globals.texture_changed.connect(update_texture)
 	
-	z_index = z
+	tile_z_index = z
 	current_position = [x, y]
 	
 	subtype = _subtype
@@ -75,7 +75,7 @@ func update_sprite(sprite: Sprite2D, path: String) -> void:
 
 func update_position() -> void:
 	var base_position: Vector2 = Vector2(current_position[0], current_position[1]) * ADJUST_POSITION
-	var z_shift: Vector2 = Vector2(z_index * Z_MARGIN, -z_index * Z_MARGIN)
+	var z_shift: Vector2 = Vector2(tile_z_index * Z_MARGIN, -tile_z_index * Z_MARGIN)
 	position = base_position + z_shift
 
 

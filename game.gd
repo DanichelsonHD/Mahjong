@@ -2,6 +2,9 @@ class_name Game extends Node2D
 
 @onready var pair_label: Label = $ShowPair/Label
 @onready var clickable_label: Label = $ShowClickable/Label
+@onready var won_label = $WonLabel
+@onready var shuffle_label = $ShuffleLabel
+@onready var pieces_label = $Pieces/Label
 
 var pair_counter: int
 var clickable_counter: int
@@ -15,10 +18,16 @@ const BOARD = preload("uid://e60c3ag23b1e")
 func _ready():
 	new_board()
 
+func _process(delta):
+	if board != null:
+		pieces_label.text = str(board.tiles.size())
 
 func new_board() -> void:
 	if board != null:
 		return
+	
+	won_label.hide()
+	shuffle_label.hide()
 	
 	pair_counter = pair_max
 	clickable_counter = clickable_max
@@ -27,7 +36,17 @@ func new_board() -> void:
 	board = BOARD.instantiate()
 	add_child(board)
 	board.initialize()
+	
+	board.Won.connect(won)
+	board.Shuffle.connect(shuffle)
 
+
+func won() -> void:
+	won_label.show()
+
+
+func shuffle() -> void:
+	shuffle_label.show()
 
 func update_labels() -> void:
 	pair_label.text = str(pair_counter)
@@ -48,6 +67,17 @@ func show_clickable_pressed():
 		update_labels()
 
 
+func shuffle_pressed():
+	if board.has_a_pair() == []:
+		board.shuffle()
+		shuffle_label.hide()
+
+
+func fullscreen(toggled):
+	var windowMode = DisplayServer.WINDOW_MODE_FULLSCREEN if toggled else DisplayServer.WINDOW_MODE_WINDOWED
+	DisplayServer.window_set_mode(windowMode)
+
+
 func reset_pressed():
 	remove_child(board)
 	board = null
@@ -56,8 +86,3 @@ func reset_pressed():
 
 func quit_pressed():
 	get_tree().quit(0)
-
-
-func fullscreen(toggled):
-	var windowMode = DisplayServer.WINDOW_MODE_FULLSCREEN if toggled else DisplayServer.WINDOW_MODE_WINDOWED
-	DisplayServer.window_set_mode(windowMode)

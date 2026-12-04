@@ -8,11 +8,15 @@ colors = PackedColorArray(0.20392157, 0.21960784, 0.35686275, 1, 0.20392157, 0.2
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_80nbo"]
 gradient = SubResource("Gradient_mu6qt")
-width = 1283
+width = 780
 height = 440
 
 [node name="Game" type="Node2D" unique_id=1243138513]
 script = ExtResource("1_e2o6t")
+pair_max = 10
+clickable_max = 4
+metadata/_edit_vertical_guides_ = [390.0, 127.0]
+metadata/_edit_horizontal_guides_ = [219.0]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1083327406]
 z_index = -2
@@ -60,33 +64,86 @@ theme_override_font_sizes/font_size = 22
 text = "3"
 horizontal_alignment = 2
 
+[node name="Shuffle" type="Button" parent="." unique_id=1332259956]
+offset_left = 11.0
+offset_top = 156.0
+offset_right = 133.0
+offset_bottom = 184.0
+theme_override_font_sizes/font_size = 14
+text = "SHUFFLE
+"
+alignment = 0
+
 [node name="Reset" type="Button" parent="." unique_id=640253971]
 offset_left = 11.0
-offset_top = 157.0
+offset_top = 195.0
 offset_right = 71.0
-offset_bottom = 205.0
+offset_bottom = 243.0
 theme_override_font_sizes/font_size = 16
 text = "RESET"
 
 [node name="Quit" type="Button" parent="." unique_id=1958724087]
 offset_left = 73.0
-offset_top = 157.0
+offset_top = 195.0
 offset_right = 133.0
-offset_bottom = 205.0
+offset_bottom = 243.0
 theme_override_font_sizes/font_size = 16
 text = "QUIT"
 
 [node name="Fullscreen" type="Button" parent="." unique_id=992687680]
 offset_left = 11.0
-offset_top = 214.0
+offset_top = 252.0
 offset_right = 133.0
-offset_bottom = 242.0
+offset_bottom = 280.0
 theme_override_font_sizes/font_size = 14
 text = "FULLSCREEN"
 alignment = 0
 
+[node name="WonLabel" type="Label" parent="." unique_id=964116504]
+z_index = 10
+offset_left = 246.0
+offset_top = 139.0
+offset_right = 535.0
+offset_bottom = 296.0
+theme_override_colors/font_color = Color(1, 1, 0.41960785, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 115
+text = "WON"
+
+[node name="ShuffleLabel" type="Label" parent="." unique_id=1209429597]
+z_index = 10
+offset_left = 148.0
+offset_top = 139.0
+offset_right = 632.0
+offset_bottom = 296.0
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 65
+text = "SHUFFLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pieces" type="Button" parent="." unique_id=1376138330]
+offset_left = 11.0
+offset_top = 357.0
+offset_right = 133.0
+offset_bottom = 385.0
+theme_override_font_sizes/font_size = 14
+button_mask = 0
+text = "PIECES"
+alignment = 0
+
+[node name="Label" type="Label" parent="Pieces" unique_id=1822055771]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 2.0
+offset_right = 116.0
+offset_bottom = 25.0
+text = "144"
+horizontal_alignment = 2
+
 [connection signal="pressed" from="ShowPair" to="." method="show_pair_pressed"]
 [connection signal="pressed" from="ShowClickable" to="." method="show_clickable_pressed"]
+[connection signal="pressed" from="Shuffle" to="." method="shuffle_pressed"]
 [connection signal="pressed" from="Reset" to="." method="reset_pressed"]
 [connection signal="pressed" from="Quit" to="." method="quit_pressed"]
 [connection signal="toggled" from="Fullscreen" to="." method="fullscreen"]
