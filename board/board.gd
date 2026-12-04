@@ -184,7 +184,7 @@ func shuffle() -> void:
 			tiles[index].current_position = positions[index][0]
 		attempts -= 1
 	
-	if attempts < 0: 
+	if attempts <= 0: 
 		print("Couldn't find a shuffle")
 		get_tree().quit(0)
 	
