@@ -16,7 +16,7 @@ const COLORS: Array[String] = [ "black", "blue", "green", "pink", "purple", "yel
 			return
 		color = value
 		texture_changed.emit()
-@export var corner: bool = false:
+@export var corner: bool = true:
 	set(value):
 		corner = value
 		texture_changed.emit()

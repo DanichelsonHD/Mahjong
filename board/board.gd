@@ -182,15 +182,36 @@ func shuffle() -> void:
 		for index in range(tiles.size()):
 			tiles[index].tile_z_index = positions[index][1]
 			tiles[index].current_position = positions[index][0]
+		shuffle_one_tile()
+		
 		attempts -= 1
 	
-	if attempts <= 0: 
+	if attempts <= 0 and has_a_pair() == []: 
 		print("Couldn't find a shuffle")
 		get_tree().quit(0)
 	
 	tiles.sort_custom(sort_tiles)
 	for index in range(tiles.size()):
 		move_child(tiles[index], index)
+
+
+func shuffle_one_tile() -> void:
+	var tile: Tile = tiles.pick_random()
+	if tile.tile_z_index == 0:
+		return
+	
+	var tile_copy: Tile = tile.duplicate()
+	tile_copy.tile_z_index = 0
+	
+	if is_left_free(tile_copy):
+		tile_copy.current_position[0] -= 2
+		tile.current_position = tile_copy.current_position
+		tile.tile_z_index = 0
+	elif is_right_free(tile_copy):
+		tile_copy.current_position[0] += 2
+		tile.current_position = tile_copy.current_position
+		tile.tile_z_index = 0
+	tile_copy.free()
 
 
 func sort_tiles(current: Tile, next: Tile) -> bool:

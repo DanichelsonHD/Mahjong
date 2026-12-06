@@ -2,23 +2,30 @@ class_name Game extends Node2D
 
 @onready var pair_label: Label = $ShowPair/Label
 @onready var clickable_label: Label = $ShowClickable/Label
-@onready var won_label = $WonLabel
-@onready var shuffle_label = $ShuffleLabel
-@onready var pieces_label = $Pieces/Label
+@onready var won_label: Label = $WonLabel
+@onready var shuffle_label: Label = $ShuffleLabel
+@onready var pieces_label: Label = $Pieces/Label
+@onready var color_label: Label = $Color/Label
+@onready var timer_label = $Timer/label
 
+const BOARD = preload("uid://e60c3ag23b1e")
+var board: Board = null
+
+var win: bool
 var pair_counter: int
 var clickable_counter: int
+var timer: float
 
 @export var pair_max: int = 8
 @export var clickable_max: int = 3
-
-var board: Board = null
-const BOARD = preload("uid://e60c3ag23b1e")
 
 func _ready():
 	new_board()
 
 func _process(delta):
+	timer += delta
+	timer_label.text = "%02d:%02d" % [int(timer) / 60, int(timer) % 60]
+	
 	if board != null:
 		pieces_label.text = str(board.tiles.size())
 
@@ -29,6 +36,8 @@ func new_board() -> void:
 	won_label.hide()
 	shuffle_label.hide()
 	
+	win = false
+	timer = 0
 	pair_counter = pair_max
 	clickable_counter = clickable_max
 	update_labels()
@@ -42,11 +51,14 @@ func new_board() -> void:
 
 
 func won() -> void:
+	win = true
 	won_label.show()
+	shuffle_label.hide()
 
 
 func shuffle() -> void:
-	shuffle_label.show()
+	if not win:
+		shuffle_label.show()
 
 func update_labels() -> void:
 	pair_label.text = str(pair_counter)
@@ -76,6 +88,14 @@ func shuffle_pressed():
 func fullscreen(toggled):
 	var windowMode = DisplayServer.WINDOW_MODE_FULLSCREEN if toggled else DisplayServer.WINDOW_MODE_WINDOWED
 	DisplayServer.window_set_mode(windowMode)
+
+
+func color_selected(index: int):
+	Globals.color = Globals.COLORS[index]
+
+
+func round_toggled(toggled):
+	Globals.corner = not toggled
 
 
 func reset_pressed():
