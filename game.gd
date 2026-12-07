@@ -100,6 +100,7 @@ func round_toggled(toggled):
 
 func reset_pressed():
 	remove_child(board)
+	board.queue_free()
 	board = null
 	new_board()
 
